@@ -29,7 +29,17 @@
 
 设计上刻意**不做**三件事：不做账号体系、不碰登录后的数据、不编造答案。
 
-## 3. 快速开始
+## 3. 界面一览
+
+| 首页（今日） | 待办 |
+|---|---|
+| ![首页](screenshots/home.webp) | ![待办](screenshots/todo.webp) |
+
+| 问一句：带引用，没出处就拒答 | 深色模式 |
+|---|---|
+| ![助手](screenshots/assistant.webp) | ![深色](screenshots/dark.webp) |
+
+## 4. 快速开始
 
 ```bat
 :: Windows 双击即可
@@ -159,7 +169,7 @@ API：`/api/notices?event=1` 只返回带安排时间的通知；`/api/digest` �
 schtasks /create /tn "晓事SEU 每日抓取" /tr "'C:\path\to\晓事SEU\scripts\daily_crawl.bat'" /sc daily /st 08:00
 ```
 
-## 4. 页面
+## 5. 页面
 
 | 路由 | 页面 | 关键点 |
 | --- | --- | --- |
@@ -177,7 +187,7 @@ schtasks /create /tn "晓事SEU 每日抓取" /tr "'C:\path\to\晓事SEU\scripts
 - **关注词**：在"我的"里加 2–12 个字的关键词（如 `转专业`、`四六级`、`奖学金`），首页会出现"你关注的关键词"面板，只列这些词命中的最新通知，并标注是哪个词命中。最多 8 个，数据同样只存在本地。
 - **手机底栏**：窗口宽度 ≤ 640px 时隐藏顶部导航，改为固定底部五个标签（今 / 办 / 问 / 历 / 我），单手可达，内容区自动留出安全距离。搜索时标题与摘要里的命中词会高亮。
 
-## 5. 数据来源（10 个栏目）
+## 6. 数据来源（10 个栏目）
 
 | 来源 | 栏目 | 分类 |
 | --- | --- | --- |
@@ -193,7 +203,7 @@ schtasks /create /tn "晓事SEU 每日抓取" /tr "'C:\path\to\晓事SEU\scripts
 正文优先取 `wp_articlecontent / vsb_content / Article_Content / v_news_content` 中文本最长的容器；
 当正文其实是一个 PDF 时（东大不少通知如此），自动下载 PDF 并抽取文本层。
 
-## 6. 技术栈与取舍
+## 7. 技术栈与取舍
 
 - **Python 标准库**：`http.server` + `sqlite3`（FTS5）+ `urllib` + `lxml` + 原生 HTML/CSS/JS；
 - **零 pip、零构建、零前端框架**：评委/同学拿到就能跑，不用装 node_modules；
@@ -202,7 +212,7 @@ schtasks /create /tn "晓事SEU 每日抓取" /tr "'C:\path\to\晓事SEU\scripts
 - **抽取与展示分离**：抓取只负责“拿到文本”，规则抽取可随时 `reenrich` 重跑，规则升级不需要重抓；
 - **无构建的 PWA**：Service Worker 对静态资源用“网络优先、失败回落缓存”，既支持离线，又不会在改完代码后拿到旧 JS。
 
-## 7. 目录结构
+## 8. 目录结构
 
 ```
 晓事SEU/
@@ -220,25 +230,25 @@ schtasks /create /tn "晓事SEU 每日抓取" /tr "'C:\path\to\晓事SEU\scripts
 └─ README.md
 ```
 
-## 8. API
+## 9. API
 
 `GET /api/health`、`/api/meta`、`/api/stats`、`/api/digest`、`/api/todos`、
 `/api/notices?q=&category=&source=&campus=&audience=&days=&deadline=1&sort=smart|new|deadline|important&page=`、
 `/api/notices/{id}`、`/api/notices/{id}.ics`（单条通知的日历事件）、`/api/ask?q=`、`/api/calendar.ics?days=`、`POST /api/feedback`。
 
-## 9. 已知局限
+## 10. 已知局限
 
 - 截止日期靠规则 + 关键词窗口，遇到“另行通知”“见附件”只能标为待确认；
 - 部分通知正文是扫描版 PDF（无文本层），目前跳过并保留原链接；
 - 个性化排序是**可解释的加权**，不是模型推理，因此不会“猜”你的兴趣；
 - 数据以抓取时刻为准，页面标注了最后检查时间；正式办事请以原文为准。
 
-## 10. 隐私
+## 11. 隐私
 
 所有画像、收藏、已读、待办勾选只写入浏览器 `localStorage`，不上传、不关联账号；
 服务端只记录匿名的点击反馈计数，用于排序微调。
 
-## 11. 交付清单（验收用）
+## 12. 交付清单（验收用）
 
 | 交付项 | 位置 | 说明 |
 | --- | --- | --- |
