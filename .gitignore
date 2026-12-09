@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# 本地数据库与密钥：绝不入库
+data/seu_notices.sqlite
+data/seu_notices.sqlite-*
+data/*.sqlite-journal
+data/*.sqlite-wal
+data/*.sqlite-shm
+scripts/_ai_backup.json
+.env
+*.key
+
+# 开发产物 / 旧渲染 / 浏览器缓存
+archive/
+shots/
+rendered/
+.playwright-cli/
+.dsh-ppt/
+*.zip
+*.log
+
+# 临时脚本与草稿（正式脚本保留）
+scripts/_*
+scripts/_history/
+scripts/q_*.js
+scripts/probe_*.js
+docs/_*
+
+# 项目根目录的调试截图（正式截图不放仓库）
+/*.png
+/*.jpg
+
+# 系统文件
+.DS_Store
+Thumbs.db

@@ -1,0 +1,32 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch({ channel: 'msedge' });
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
+  const p = await ctx.newPage();
+  const errs = []; p.on('pageerror', e => errs.push(String(e)));
+  const cards = () => p.$$eval('.note', ns => ns.length);
+  const bar = () => p.$eval('#unreadBar', n => n.textContent.trim()).catch(() => '(none)');
+  await p.goto('http://127.0.0.1:8765/#/', { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('.note', { timeout: 15000 }); await p.waitForTimeout(1500);
+  const base = await cards();
+  await p.click('[data-act="toggle-unread"]'); await p.waitForTimeout(1800);
+  const first = { cards: await cards(), bar: await bar(), cls: await p.$eval('[data-act="toggle-unread"]', n => n.className) };
+  await p.click('.note'); await p.waitForSelector('.article h1', { timeout: 10000 }); await p.waitForTimeout(600);
+  await p.goBack(); await p.waitForSelector('.note', { timeout: 10000 }); await p.waitForTimeout(1200);
+  const second = { cards: await cards(), bar: await bar(), flag: await p.$eval('.note', n => n.textContent.indexOf('已读') >= 0) };
+  await p.click('[data-act="toggle-unread"]'); await p.waitForTimeout(1500);
+  const off = { cards: await cards(), barGone: !(await p.$('#unreadBar')) };
+  await p.click('[data-act="toggle-unread"]'); await p.waitForTimeout(1500);
+  await p.click('[data-cat="考试"]'); await p.waitForTimeout(1800);
+  const catNotes = await p.$$eval('.note', ns => ns.map(n => n.textContent.indexOf('已读') >= 0));
+  const cat = { cards: catNotes.length, anyRead: catNotes.some(Boolean), bar: await bar() };
+  await p.evaluate(() => {
+    const idx = JSON.parse(localStorage.getItem('xs_snap_idx') || '{"items":[]}');
+    localStorage.setItem('xs_read', JSON.stringify(idx.items.map(n => n.id)));
+  });
+  await p.goto('http://127.0.0.1:8765/#/', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(800);
+  await p.click('[data-act="toggle-unread"]'); await p.waitForTimeout(1800);
+  const empty = { title: await p.$eval('.empty h2, .empty h3, .empty strong', n => n.textContent.trim()).catch(() => ''), cards: await cards(), bar: (await bar()) };
+  console.log(JSON.stringify({ base, first, second, off, cat, empty, errs }, null, 1));
+  await b.close();
+})();
