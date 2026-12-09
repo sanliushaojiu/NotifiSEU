@@ -52,6 +52,10 @@ start.bat
 python -X utf8 -m app.server        # 默认 http://127.0.0.1:8765
 ```
 
+> 从 GitHub 克隆后没有 `data/seu_notices.sqlite`（该库含本机密钥与聊天记录，不入库）。
+> `start.bat` 检测到缺库时会自动改用仓库自带的 `data/demo_snapshot.sqlite`（418 条入库、264 条在架，无需联网）；
+> 手动启动请加：`set XIAOSHI_DB=data/demo_snapshot.sqlite`。
+
 要求：Python 3.10+（开发环境 3.14），标准库即可运行；抓取 PDF 正文需要 PyMuPDF（可选，缺失时自动跳过 PDF）。
 
 ### 装到桌面 / 手机也能看
