@@ -1,14 +1,19 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<!-- 变体卡：标准（yellow / neutral / standard / contours / standard / full）
+     主视觉：今日读数（新增 / 7 天内截止 / 累计收录，均为真实数据）
+     页面类型：首页＝展示＋控制台，其余页面＝阅读 -->
+<html lang="zh-CN"
+      data-ef-accent="yellow" data-ef-paper="neutral" data-ef-cut="standard"
+      data-ef-ground="contours" data-ef-density="standard" data-ef-motion="full">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>晓事 SEU · 东南大学通知聚合</title>
 <meta name="description" content="把东南大学官方通知，变成你今天的待办清单。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5a3c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fbfaf6' font-family='serif'%3E晓%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161616'/%3E%3Cpath d='M46 52H18V12h28v9H29v8h14v9H29v5h17z' fill='%23FFFA00'/%3E%3C/svg%3E">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="晓事 SEU 通知订阅">
-<meta name="theme-color" content="#0f5a3c">
+<meta name="theme-color" content="#f4f4f2">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="color-scheme" content="light dark">
 <script>
@@ -18,57 +23,59 @@
       t = t ? JSON.parse(t) : 'auto';
       var dark = t === 'dark' || ((t === 'auto' || !t) && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', dark ? '#191919' : '#f4f4f2');
     } catch (e) {}
   })();
 </script>
+<link rel="stylesheet" href="/assets/endfield.css">
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="ef ef-contours ef-has-tabbar">
+<div class="ef-tri" aria-hidden="true"><i></i><i></i><i></i></div>
 <a class="skip" href="#app">跳到主要内容</a>
-<header class="topbar">
+
+<header class="topbar ef-cmdbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="#/">
-      <span class="brand-mark">晓</span>
+    <a class="brand" href="#/" aria-label="晓事 SEU 首页">
+      <span class="seal brand-mark" aria-hidden="true">晓</span>
       <span class="brand-text"><b>晓事</b><em>SEU</em></span>
     </a>
     <nav class="nav" id="nav" aria-label="主导航">
-      <a href="#/" data-nav="home">今日</a>
-      <a href="#/ask" data-nav="ask">问一句</a>
-      <a href="#/todo" data-nav="todo">待办</a>
-      <a href="#/calendar" data-nav="calendar">日历</a>
-      <a href="#/weekly" data-nav="weekly">简报</a>
-      <a href="#/me" data-nav="me">我的</a>
-      <a href="#/about" data-nav="about">关于</a>
+      <a href="#/" data-nav="home"><small>Today</small><span>今日</span></a>
+      <a href="#/ask" data-nav="ask"><small>Ask</small><span>问一句</span></a>
+      <a href="#/todo" data-nav="todo"><small>Tasks</small><span>待办</span></a>
+      <a href="#/calendar" data-nav="calendar"><small>Calendar</small><span>日历</span></a>
+      <a href="#/weekly" data-nav="weekly"><small>Weekly</small><span>简报</span></a>
+      <a href="#/me" data-nav="me"><small>Mine</small><span>我的</span></a>
+      <a href="#/about" data-nav="about"><small>Data</small><span>关于</span></a>
     </nav>
     <div class="top-search">
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Zm6.9 11.5 4.1 4.1-1.4 1.4-4.1-4.1 1.4-1.4Z" fill="currentColor"/></svg>
       <input id="globalSearch" type="search" aria-label="搜索通知" placeholder="搜通知，如“期末”“奖学金”" autocomplete="off">
       <kbd>/</kbd>
     </div>
   </div>
 </header>
 
-<nav class="tabbar" id="tabbar" aria-label="底部导航">
-  <a href="#/" data-nav="home"><span class="ti" aria-hidden="true">今</span><span class="tl">今日</span></a>
-  <a href="#/todo" data-nav="todo"><span class="ti" aria-hidden="true">办</span><span class="tl">待办</span></a>
-  <a href="#/ask" data-nav="ask"><span class="ti" aria-hidden="true">问</span><span class="tl">问一句</span></a>
-  <a href="#/calendar" data-nav="calendar"><span class="ti" aria-hidden="true">历</span><span class="tl">日历</span></a>
-  <a href="#/me" data-nav="me"><span class="ti" aria-hidden="true">我</span><span class="tl">我的</span></a>
+<nav class="tabbar ef-tabbar" id="tabbar" aria-label="底部导航">
+  <a href="#/" data-nav="home"><small>Today</small><span>今日</span></a>
+  <a href="#/todo" data-nav="todo"><small>Tasks</small><span>待办</span></a>
+  <a href="#/ask" data-nav="ask"><small>Ask</small><span>问一句</span></a>
+  <a href="#/calendar" data-nav="calendar"><small>Calendar</small><span>日历</span></a>
+  <a href="#/me" data-nav="me"><small>Mine</small><span>我的</span></a>
 </nav>
 
 <main id="app" class="wrap" tabindex="-1"><!--BOOT--></main>
 
 <footer class="footer wrap">
-  <div>
-    <b>晓事 SEU</b> · 东南大学官方通知聚合与个人事务助手
-    <span class="dot">·</span> 课程创意作品，非官方应用
-  </div>
-  <div class="muted">数据来自各院部官网公开页面，以原文为准。<a href="#/about">数据说明</a></div>
+  <div class="foot-brand"><b>晓事 SEU</b><span>东南大学官方通知聚合与个人事务助手</span></div>
+  <div class="foot-meta"><span>课程创意作品｜非官方应用</span><span>数据来自各院部官网公开页面，以原文为准</span><a href="#/about">数据说明</a></div>
 </footer>
 
 <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script>window.__AI_PRESETS = {'deepseek': {'model': 'deepseek-chat', 'base_url': 'https://api.deepseek.com/v1'}, 'kimi': {'model': 'moonshot-v1-8k', 'base_url': 'https://api.moonshot.cn/v1'}, 'qwen': {'model': 'qwen-plus', 'base_url': 'https://dashscope.aliyuncs.com/compatible-mode/v1'}, 'openai': {'model': 'gpt-4o-mini', 'base_url': 'https://api.openai.com/v1'}, 'ollama': {'model': 'qwen2.5:7b', 'base_url': 'http://127.0.0.1:11434/v1'}};</script>
 <script src="/app.js"></script>
+<script type="module" src="/assets/ef-boot.js"></script>
 </body>
 </html>

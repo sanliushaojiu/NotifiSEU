@@ -1,6 +1,22 @@
 /* 晓事 SEU service worker：壳缓存 + 接口不缓存 */
-const CACHE = 'xiaoshi-shell-v3';
-const SHELL = ['/', '/index.html', '/style.css', '/app.js', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
+const CACHE = 'xiaoshi-shell-v4';
+const SHELL = [
+  '/',
+  '/index.html',
+  '/style.css',
+  '/app.js',
+  '/manifest.webmanifest',
+  '/icon-180.png',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/assets/endfield.css',
+  '/assets/ef-boot.js',
+  '/assets/fx.js',
+  '/assets/variant.js',
+  '/assets/contours/contour-a.svg',
+  '/assets/contours/contour-b.svg',
+  '/fonts/Saira.ttf',
+];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

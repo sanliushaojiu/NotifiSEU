@@ -88,7 +88,7 @@
     var resolved = dark ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', resolved);
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', resolved === 'dark' ? '#141815' : '#0f5a3c');
+    if (m) m.setAttribute('content', resolved === 'dark' ? '#191919' : '#f4f4f2');
     return resolved;
   }
   applyTheme();
@@ -334,7 +334,7 @@
       '<a href="#/calendar">日历 →</a></div>' +
       '<div class="week-days">' + cells + "</div>" +
       (items ? '<div class="week-items">' + items + "</div>" : "") +
-      '<p class="week-foot muted">橙色为截止，绿色为考试与活动；点任意一天到日历看全部。</p></section>';
+      '<p class="week-foot muted">实心方点为截止，空心方点为考试与活动；点任意一天到日历看全部。</p></section>';
   }
 
   function chipsHTML(meta) {

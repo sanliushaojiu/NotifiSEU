@@ -39,6 +39,16 @@
 |---|---|
 | ![助手](screenshots/assistant.webp) | ![深色](screenshots/dark.webp) |
 
+### 界面样式与第三方许可
+
+当前界面采用 [endfield-ui-skill](https://github.com/hhikr/endfield-ui-skill) 的工业风网页套件：
+浅色纸底、黑色文字、单一黄色强调、切角按钮、宽体字段、细线分隔与等高线背景；同时支持深色模式。
+相关资源位于 `web/assets/` 与 `web/fonts/`，来源与许可见
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+> 注意：该套件采用 **PolyForm Noncommercial License 1.0.0**，仅限非商业使用；
+> 若计划商业发布，请先替换为自有或可商用的界面资源。Saira 字体另按 SIL OFL 1.1 授权。
+
 ## 4. 快速开始
 
 ```bat
